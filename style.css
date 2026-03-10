@@ -1,1 +1,120 @@
-/* Add styles here */
+:root {
+  --bg-top: #fff5f0;
+  --bg-bottom: #ffe2db;
+  --card-bg: #ffffff;
+  --text-main: #2e1f1f;
+  --text-sub: #6f5555;
+  --accent: #e85d5d;
+  --accent-hover: #d84e4e;
+  --error: #c0392b;
+  --shadow: rgba(157, 77, 77, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.container {
+  width: 100%;
+  max-width: 460px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  box-shadow: 0 14px 35px var(--shadow);
+  padding: 28px 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 10px 0 24px;
+  text-align: center;
+  color: var(--text-sub);
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #e3cfcf;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: 2px solid rgba(232, 93, 93, 0.2);
+  border-color: var(--accent);
+}
+
+button {
+  margin-top: 10px;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+.error {
+  margin: 14px 0 0;
+  color: var(--error);
+  min-height: 1.4em;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff3f1;
+  text-align: center;
+}
+
+.pair {
+  margin: 0;
+  color: var(--text-sub);
+}
+
+.percent {
+  margin: 8px 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.message {
+  margin: 0;
+  font-weight: 600;
+}

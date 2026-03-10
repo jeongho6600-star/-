@@ -1,14 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <title>인연 확률 테스트</title>
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+  <main class="container">
+    <section class="card" aria-labelledby="title">
+      <h1 id="title">인연이 될 확률</h1>
+      <p class="subtitle">두 이름을 입력하고 버튼을 눌러보세요.</p>
+
+      <form id="chance-form" class="form" novalidate>
+        <label for="name1">이름 1</label>
+        <input id="name1" name="name1" type="text" maxlength="20" placeholder="예: 민수" required />
+
+        <label for="name2">이름 2</label>
+        <input id="name2" name="name2" type="text" maxlength="20" placeholder="예: 지연" required />
+
+        <button type="submit" id="check-btn">확률 보기</button>
+      </form>
+
+      <p id="error" class="error" aria-live="polite"></p>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <p class="pair" id="pair-text"></p>
+        <p class="percent" id="percent-text"></p>
+        <p class="message" id="message-text"></p>
+      </section>
+    </section>
+  </main>
+
+  <script defer src="/main.js"></script>
 </body>
 </html>
