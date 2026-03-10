@@ -9,6 +9,9 @@
 <body>
   <main class="container">
     <section class="card" aria-labelledby="title">
+      <div class="toolbar">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="테마 변경">다크모드</button>
+      </div>
       <h1 id="title">인연이 될 확률</h1>
       <p class="subtitle">두 이름을 입력하고 버튼을 눌러보세요.</p>
 
@@ -19,7 +22,7 @@
         <label for="name2">이름 2</label>
         <input id="name2" name="name2" type="text" maxlength="20" placeholder="예: 지연" required />
 
-        <button type="submit" id="check-btn">확률 보기</button>
+        <button type="submit" id="check-btn" class="primary-btn">확률 보기</button>
       </form>
 
       <p id="error" class="error" aria-live="polite"></p>

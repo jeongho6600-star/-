@@ -1,4 +1,5 @@
 const form = document.getElementById("chance-form");
+const themeToggleBtn = document.getElementById("theme-toggle");
 const name1Input = document.getElementById("name1");
 const name2Input = document.getElementById("name2");
 const errorEl = document.getElementById("error");
@@ -6,6 +7,23 @@ const resultEl = document.getElementById("result");
 const pairTextEl = document.getElementById("pair-text");
 const percentTextEl = document.getElementById("percent-text");
 const messageTextEl = document.getElementById("message-text");
+const THEME_KEY = "inyeon-theme";
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  themeToggleBtn.textContent = theme === "dark" ? "라이트모드" : "다크모드";
+}
+
+function initTheme() {
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if (savedTheme === "dark" || savedTheme === "light") {
+    applyTheme(savedTheme);
+    return;
+  }
+
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(prefersDark ? "dark" : "light");
+}
 
 function randomChance() {
   return Math.floor(Math.random() * 101);
@@ -18,6 +36,14 @@ function messageByChance(chance) {
   if (chance >= 20) return "노력이 필요하지만 가능성은 있어요.";
   return "아직은 낮지만, 인연은 언제든 바뀔 수 있어요.";
 }
+
+themeToggleBtn.addEventListener("click", () => {
+  const currentTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+  localStorage.setItem(THEME_KEY, nextTheme);
+  applyTheme(nextTheme);
+});
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -45,3 +71,5 @@ form.addEventListener("submit", (event) => {
   messageTextEl.textContent = messageByChance(chance);
   resultEl.hidden = false;
 });
+
+initTheme();
